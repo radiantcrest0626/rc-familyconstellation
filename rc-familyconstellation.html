@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RadiantCrest｜家族系統排列體驗工作坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-paper: #F6F3EC;
+      --ink-main: #3E3A36;
+      --ink-muted: #7A746E;
+      --accent: #6B82A6;
+      --accent-hover: #586E90;
+      --surface: rgba(255, 253, 249, 0.62);
+      --line: rgba(122, 116, 110, 0.25);
+      --max-w: 640px;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-paper) url('純背景.jpeg') repeat top center / 640px auto scroll;
+      color: var(--ink-main);
+      font-family: "Noto Serif TC", "LXGW WenKai TC", serif;
+      font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.02rem);
+      line-height: 1.9;
+      letter-spacing: 0.08em;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 20px;
+    }
+
+    .breath {
+      word-break: keep-all;
+      overflow-wrap: normal;
+      text-wrap: pretty;
+    }
+
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    section {
+      padding: 44px 0;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      max-width: 92px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .eyebrow {
+      display: block;
+      font-family: "LXGW WenKai TC", "Noto Serif TC", serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      margin-bottom: 22px;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .muted {
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 0;
+      padding-bottom: 40px;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    .star {
+      display: block;
+      color: var(--accent);
+      font-size: 1.2rem;
+      margin: 10px 0 24px;
+    }
+
+    .poem {
+      font-family: "LXGW WenKai TC", "Noto Serif TC", serif;
+      font-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+      line-height: 2.25;
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+
+    .poem span {
+      display: block;
+    }
+
+    /* 三維定位 */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .pillar {
+      padding: 16px 10px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pillar strong {
+      display: block;
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .pillar span {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    /* 工作坊資訊 */
+    .workshop-box {
+      background: var(--surface);
+      border: 1px solid rgba(107, 130, 166, 0.42);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      margin-bottom: 28px;
+    }
+
+    .meta {
+      margin: 16px 0;
+      padding: 14px 0;
+      border-top: 1px dashed var(--line);
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.92rem;
+      line-height: 2;
+    }
+
+    /* 簡報圖片翻頁器 */
+    .deck {
+      max-width: 420px;
+      margin: 0 auto 32px;
+    }
+
+    .deck-viewport {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #FAF7F2;
+      box-shadow: 0 10px 28px rgba(62, 58, 54, 0.06);
+    }
+
+    .deck-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      touch-action: pan-x pan-y;
+    }
+
+    .deck-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .deck-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      aspect-ratio: 9 / 16;
+    }
+
+    .deck-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .deck-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .deck-btn {
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .deck-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: #FFF;
+    }
+
+    .deck-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .deck-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .deck-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(107, 130, 166, 0.28);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .deck-dot[aria-current="true"] {
+      width: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* 服務清單（細線排版，減少框線堆疊） */
+    .service-list {
+      border-top: 1px solid var(--line);
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .service-row {
+      padding: 18px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .service-row strong {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    /* 場域提醒 */
+    .reminders {
+      text-align: left;
+      padding: 22px 20px;
+      border-left: 2px solid var(--accent);
+      background: var(--surface);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .reminders h3 {
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .reminders p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .reminders p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 雙向篩選 */
+    .fit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .fit-col {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+    }
+
+    .fit-col h3 {
+      text-align: center;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .fit-col.no h3 {
+      color: var(--ink-muted);
+    }
+
+    .fit-col ul {
+      list-style: none;
+      font-size: 0.89rem;
+      line-height: 1.85;
+    }
+
+    .fit-col li {
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .fit-col li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .fit-col.no li::before {
+      color: var(--ink-muted);
+    }
+
+    .booking-note {
+      padding: 20px 18px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+
+    /* FAQ */
+    .faq {
+      text-align: left;
+      margin-bottom: 36px;
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 15px 4px;
+    }
+
+    details:first-of-type {
+      border-top: 1px solid var(--line);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding-right: 24px;
+      position: relative;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "＋";
+      position: absolute;
+      right: 2px;
+      top: 0;
+      color: var(--accent);
+    }
+
+    details[open] summary::after {
+      content: "－";
+    }
+
+    details .ans {
+      padding-top: 10px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* 雙 CTA */
+    .cta {
+      display: flex;
+      gap: 14px;
+    }
+
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.94rem;
+      letter-spacing: 0.08em;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFF;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: var(--bg-paper);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(107, 130, 166, 0.08);
+    }
+
+/* 互換 CTA 配色：諮詢（左）淺色底、報名（右）深色底 */
+.cta .btn-primary {
+  background: var(--bg-paper);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.cta .btn-primary:hover {
+  background: rgba(107, 130, 166, 0.08);
+}
+
+.cta .btn-ghost {
+  background: var(--accent);
+  color: #FFF;
+  border: 1px solid var(--accent);
+}
+.cta .btn-ghost:hover {
+  background: var(--accent-hover);
+}
+
+
+    .socials {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 0.88rem;
+    }
+
+    .socials a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(107, 130, 166, 0.45);
+    }
+
+    footer {
+      padding: 14px 0 36px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.14em;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0 18px;
+      }
+
+      .pillars,
+      .fit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- 1. Hero -->
+    <section class="hero" id="top">
+      <img src="網站橫幅1.jpeg" alt="手繪琉璃苣植物插畫" class="banner-img" />
+      <span class="star" aria-hidden="true">✧</span>
+      <div class="poem breath">
+        <span>當我們總是忙著跟上</span>
+        <span>日常的節奏與期待，</span>
+        <span>真正想要的聲音，</span>
+        <span>往往容易被匆忙的腳步蓋過。</span>
+      </div>
+      <p class="muted breath">—— 關於日常選擇與關係的一點線索。</p>
+    </section>
+
+    <div class="divider" aria-hidden="true">✧</div>
+
+    <!-- 2. 核心定位 -->
+    <section id="philosophy">
+      <span class="eyebrow">PHILOSOPHY</span>
+      <h2>核心定位與理念</h2>
+      <p class="breath">
+        將「內在覺察工具」轉譯為輔助理性決策的實用方法，<br />
+        在個人自我領導、家庭關係邊界與企業組織經營之間，<br />
+        陪你站遠一點點，看清位置與取捨。
+      </p>
+      <div class="pillars">
+        <div class="pillar">
+          <strong>個人自我領導</strong>
+          <span class="breath">釐清反覆念頭與選擇，<br />拿回自身主導權。</span>
+        </div>
+        <div class="pillar">
+          <strong>家庭關係邊界</strong>
+          <span class="breath">在伴侶、親子與家庭間，<br />看清彼此位置與界線。</span>
+        </div>
+        <div class="pillar">
+          <strong>企業組織經營</strong>
+          <span class="breath">梳理團隊權責與決策，<br />讓經營回到清晰。</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true">✧</div>
+
+    <!-- 3. 服務項目、簡報翻頁器與近期工作坊 -->
+    <section id="workshop">
+      <span class="eyebrow">WORKSHOP &amp; DECK</span>
+      <h2>介紹簡報與近期場次</h2>
+
+      <div class="deck" aria-label="家族系統排列介紹簡報翻頁器">
+        <div class="deck-viewport">
+          <div class="deck-track" id="deckTrack" tabindex="0">
+            <div class="deck-slide"><img src="fcppt1.png" alt="簡報第 1 頁：認識家族系統排列" /></div>
+            <div class="deck-slide"><img src="fcppt2.png" alt="簡報第 2 頁：為什麼叫家族系統排列" /></div>
+            <div class="deck-slide"><img src="fcppt3.png" alt="簡報第 3 頁：運作方式" /></div>
+            <div class="deck-slide"><img src="fcppt4.png" alt="簡報第 4 頁：探討領域" /></div>
+            <div class="deck-slide"><img src="fcppt5.png" alt="簡報第 5 頁：源起與視角" /></div>
+            <div class="deck-slide"><img src="fcppt6.png" alt="簡報第 6 頁：結尾明信片" /></div>
+          </div>
+        </div>
+        <div class="deck-nav">
+          <button type="button" class="deck-btn" id="prevBtn">← 上一頁</button>
+          <div class="deck-dots" id="deckDots" aria-label="簡報頁碼"></div>
+          <button type="button" class="deck-btn" id="nextBtn">下一頁 →</button>
+        </div>
+      </div>
+
+      <div class="workshop-box">
+        <span class="eyebrow">UPCOMING SESSION</span>
+        <h3>家族系統排列工作坊</h3>
+        <div class="meta breath">
+          <p><strong>時間：</strong>2027/01/09（六）10:00 - 18:00（含中午休息一小時，依行前通知為準）</p>
+          <p><strong>地點：</strong>台北市中正區公園路 30 號 10 樓 A 室</p>
+          <p><strong>費用：</strong>新台幣 3,600 元</p>
+        </div>
+        <p class="muted breath" style="margin-bottom: 0;">
+          如同系統中每個位置都有其重量，<br />
+          為維持場域的合適密度，本場席次有限，依完成報名順序保留。
+        </p>
+      </div>
+
+      <div class="service-list">
+        <div class="service-row">
+          <strong>家族系統排列工作坊</strong>
+          <p class="muted breath" style="margin-bottom: 0;">透過系統動力與空間體驗，陪伴個人與關係議題進行深度探索。</p>
+        </div>
+        <div class="service-row">
+          <strong>一對一發展諮詢</strong>
+          <p class="muted breath" style="margin-bottom: 0;">針對自我領導、關係邊界或關鍵選擇，提供高度隱私的深度對話。</p>
+        </div>
+        <div class="service-row">
+          <strong>企業內訓與組織系統排列</strong>
+          <p class="muted breath" style="margin-bottom: 0;">協助團隊梳理合夥關係、權責歸位與組織運作盲點。</p>
+        </div>
+      </div>
+
+      <div class="reminders">
+        <h3>走進場域前的幾點提醒</h3>
+        <p class="breath"><strong>穿著與飲食：</strong>場地備有飲水，建議穿著輕便、好活動的衣物前來。</p>
+        <p class="breath"><strong>隱私與界線：</strong>我們重視隱私與彼此的空間界線，請共同尊重每位參與者的個人故事與感受，不對外轉述或錄音、錄影。</p>
+        <p class="breath"><strong>探索範疇：</strong>本工作坊為系統動力與自我覺察體驗，在彼此尊重的空間裡，一起為自身的身心狀態多留一份照顧與覺察。</p>
+      </div>
+    </section>
+
+    <!-- 預留區塊：真實案例解析（移除註解即可顯示） -->
+    <!--
+    <div class="divider" aria-hidden="true">✧</div>
+    <section id="cases">
+      <span class="eyebrow">CASE NOTES</span>
+      <h2>真實案例解析</h2>
+      <div class="workshop-box" style="text-align: left;">
+        <h3>案例一｜從關係拉扯中看見自己的位置</h3>
+        <p class="muted breath" style="margin-bottom: 0;">在此填入去識別化案例說明。</p>
+      </div>
+    </section>
+    -->
+
+    <div class="divider" aria-hidden="true">✧</div>
+
+    <!-- 4. 雙向篩選與預約流程 -->
+    <section id="fit">
+      <span class="eyebrow">MUTUAL FIT</span>
+      <h2>雙向篩選原則與預約流程</h2>
+      <div class="fit-grid">
+        <div class="fit-col">
+          <h3>適合誰</h3>
+          <ul class="breath">
+            <li>願意誠實面對現況的成年人。</li>
+            <li>想從系統視角釐清關係盲點。</li>
+            <li>尊重場域隱私與彼此步調。</li>
+          </ul>
+        </div>
+        <div class="fit-col no">
+          <h3>不適合誰</h3>
+          <ul class="breath">
+            <li>期待由他人代為做決定者。</li>
+            <li>尋求醫療診斷或處方替代者。</li>
+            <li>無法遵守保密與界線原則者。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="booking-note breath">
+        <h3 style="color: var(--accent);">初次一對一預約流程</h3>
+        <p style="margin-bottom: 0;">
+          請先透過 <strong>IG 或 Threads 私訊</strong> 簡述現況（個人／家庭／企業）；<br />
+          評估契合後提供專屬連結，安排<strong>「限時 30 分鐘、預約時間到點後 5 分鐘內進線」</strong>的線上初步對談。
+        </p>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true">✧</div>
+
+    <!-- 5. FAQ 與雙 CTA -->
+    <section id="faq">
+      <span class="eyebrow">FAQ &amp; CONNECT</span>
+      <h2>常見問答</h2>
+      <div class="faq">
+        <details>
+          <summary class="breath">Q1：我從來沒有接觸過家族系統排列，也沒想到什麼與家人有關的議題或困擾，適合參加嗎？</summary>
+          <div class="ans breath">可以的。家族系統排列不單指家庭或家人困擾，伴侶相處、親子界線、工作與人生選擇，或反覆出現的情緒與身體訊號，都能作為探索議題。沒有特定家庭議題、也無需任何基礎即可參與。</div>
+        </details>
+        <details>
+          <summary class="breath">Q2：現場會不會被點名、或一定要輪流上台分享家裡的事？</summary>
+          <div class="ans breath">不會。在場域體驗中，一切完全遵循您當下的意願與需求，無需輪流分享或勉強發言；即使沒有輪到個人排列，在自在的位置上也能深刻體驗。</div>
+        </details>
+        <details>
+          <summary class="breath">Q3：報名表單裡提到的「族譜」，如果我還沒畫好或不知道怎麼畫怎麼辦？</summary>
+          <div class="ans breath">沒關係，報名時直接勾選「尚未繪製」即可。確認席次後，我們會提供簡易的繪製指引給您參考，不需要提前感到壓力。</div>
+        </details>
+        <details>
+          <summary class="breath">Q4：送出報名表單後，多久會收到確認通知？</summary>
+          <div class="ans breath">我們會在收到表單後的 24 小時內，透過您留下的手機或 LINE 與您聯繫，確認席次保留並提供後續行前提醒。</div>
+        </details>
+      </div>
+
+      <div class="cta">
+        <a href="https://ig.me/m/radiantcrest0626" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          預約初步評估（IG 私訊交流）
+        </a>
+        <a href="https://forms.gle/yZa3EWMiW81QMwQz9" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          報名近期工作坊
+        </a>
+      </div>
+
+      <div class="socials">
+        <a href="https://www.instagram.com/radiantcrest0626" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <span class="muted">·</span>
+        <a href="https://www.threads.com/@radiantcrest0626" target="_blank" rel="noopener noreferrer">Threads</a>
+      </div>
+    </section>
+
+    <img src="新頁尾.jpeg" alt="琉璃苣頁尾插畫" class="banner-img" />
+    <footer>RadiantCrest ✦</footer>
+  </main>
+
+  <script>
+    (() => {
+      const track = document.getElementById('deckTrack');
+      const slides = [...track.querySelectorAll('.deck-slide')];
+      const dotsWrap = document.getElementById('deckDots');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      let current = 0;
+
+      const dots = slides.map((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'deck-dot';
+        dot.setAttribute('aria-label', `第 ${i + 1} 頁`);
+        dot.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(dot);
+        return dot;
+      });
+
+      function syncUI() {
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        dots.forEach((d, i) => d.setAttribute('aria-current', i === current ? 'true' : 'false'));
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        track.scrollTo({ left: current * track.clientWidth, behavior: 'smooth' });
+        syncUI();
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') goTo(current - 1);
+        if (e.key === 'ArrowRight') goTo(current + 1);
+      });
+
+      track.addEventListener('scroll', () => {
+        const next = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        if (next !== current && slides[next]) {
+          current = next;
+          syncUI();
+        }
+      }, { passive: true });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
